@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Карта событий Москвы</title>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Плагин кластеризации -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+  <style>
+    html, body, #map { height: 100%; margin: 0; }
+
+    /* Боковая панель со списком событий кластера */
+    #panel {
+      position: absolute; top: 10px; right: 10px; z-index: 1000;
+      width: 340px; max-height: 72vh; overflow: auto;
+      background: #fff; border-radius: 8px; padding: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.25);
+      font: 14px/1.4 system-ui, sans-serif;
+      display: none;
+    }
+    #panel h3 { margin: 0 0 8px; font-size: 15px; }
+    #panel ul { list-style: none; margin: 0; padding: 0; }
+    #panel li { padding: 6px 0; border-bottom: 1px solid #eee; }
+    #panel li:last-child { border-bottom: none; }
+    #panel small { color: #666; display: block; }
+    #closePanel {
+      float: right; border: 0; background: transparent; cursor: pointer;
+      font-size: 18px; line-height: 1; color: #666;
+    }
+
+    /* Строка статуса */
+    #status {
+      position: absolute; bottom: 10px; left: 10px; z-index: 1000;
+      background: rgba(255,255,255,.92); padding: 6px 10px; border-radius: 6px;
+      font: 13px system-ui, sans-serif; max-width: 60vw;
+    }
+
+    /* Кастомная иконка кластера */
+    .event-cluster { background: transparent; }
+    .cluster-inner {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #2563eb; color: #fff;
+      font: 700 14px system-ui, sans-serif;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,.3);
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div id="panel"></div>
+  <div id="status">Загрузка…</div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
